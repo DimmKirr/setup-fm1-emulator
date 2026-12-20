@@ -31,6 +31,7 @@ tasks:
         msg: curl is required
     status:
       - test -x {{.INSTALL_DIR}}/bin/fm1-emu
+      - test -x {{.INSTALL_DIR}}/bin/fm1-live
     vars:
       PLATFORM_MAP:
         sh: |
@@ -46,7 +47,7 @@ tasks:
           "https://github.com/{{.FM1_SOURCE_REPO}}/releases/download/{{.FM1_VERSION}}/fm1-emu-{{.SEMVER}}-{{.PLATFORM_MAP}}.tar.gz"
       - tar -xzf /tmp/fm1-emu.tar.gz -C {{.INSTALL_DIR}}/bin/ --strip-components=1
       - rm -f /tmp/fm1-emu.tar.gz
-      - chmod +x {{.INSTALL_DIR}}/bin/fm1-emu
+      - chmod +x {{.INSTALL_DIR}}/bin/fm1-emu {{.INSTALL_DIR}}/bin/fm1-live
 
   download:wasm:
     desc: Download WASM emulator (vendor-sync prerelease, fallback to build from source)

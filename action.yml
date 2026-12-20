@@ -106,7 +106,7 @@ runs:
         tar -xzf "/tmp/$ASSET" -C "$INSTALL_DIR/bin/" --strip-components=1
         rm -f "/tmp/$ASSET"
 
-        chmod +x "$INSTALL_DIR/bin/fm1-emu"
+        chmod +x "$INSTALL_DIR/bin/fm1-emu" "$INSTALL_DIR/bin/fm1-live"
 
     - name: Download or build WASM emulator
       if: steps.cache.outputs.cache-hit != 'true'
@@ -200,6 +200,7 @@ runs:
         INSTALL_DIR="$HOME/.fm1-emulator"
 
         test -x "$INSTALL_DIR/bin/fm1-emu"          || { echo "::error::fm1-emu binary not found"; exit 1; }
+        test -x "$INSTALL_DIR/bin/fm1-live"        || { echo "::error::fm1-live binary not found"; exit 1; }
         test -f "$INSTALL_DIR/web/fm1_web.wasm"    || { echo "::error::fm1_web.wasm not found"; exit 1; }
 
         echo "$INSTALL_DIR/bin" >> "$GITHUB_PATH"
