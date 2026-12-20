@@ -25,7 +25,7 @@ tasks:
 
   download:fm1-emu:
     desc: Download fm1-emu native binary
-    platforms: [linux/amd64, linux/arm64, darwin/arm64]
+    platforms: [linux/amd64, linux/arm64, darwin]
     preconditions:
       - sh: command -v curl
         msg: curl is required
@@ -37,7 +37,7 @@ tasks:
           case "$(uname -s)-$(uname -m)" in
             Linux-x86_64)  echo "linux-x86_64" ;;
             Linux-aarch64) echo "linux-arm64"   ;;
-            Darwin-arm64)  echo "macos-arm64"   ;;
+            Darwin-*)      echo "macos-universal" ;;
           esac
       SEMVER: '{{trimPrefix "v" .FM1_VERSION}}'
     cmds:
